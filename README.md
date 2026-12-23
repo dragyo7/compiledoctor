@@ -5,7 +5,8 @@ An educational compiler front-end that turns compiler errors into plain-language
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-API-000000?logo=flask&logoColor=white)
 ![PLY](https://img.shields.io/badge/PLY-Lex%20%26%20Yacc-orange)
-![Tests](https://img.shields.io/badge/tests-146%20passing-brightgreen)
+[![CI](https://github.com/dragyo7/compiledoctor/actions/workflows/ci.yml/badge.svg)](https://github.com/dragyo7/compiledoctor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)](LICENSE)
 ![Status](https://img.shields.io/badge/status-backend%20complete%2C%20UI%20in%20progress-yellow)
 
 Built as my Compiler Construction semester mini-project.
@@ -24,8 +25,8 @@ Source code → Lexer → Parser → AST → Semantic analysis → Diagnostics +
 
 - **Lexer and parser** built with PLY (Python Lex-Yacc)
 - **AST** built from the parse tree, returned as JSON
-- **Semantic analysis** with a scoped symbol table (for example undeclared identifiers)
-- **Educational diagnostics:** each error comes with a title, what happened, why, a possible fix and an example
+- **Semantic analysis** with a symbol table per function: undeclared and duplicate variables, type mismatches, invalid operands
+- **Educational diagnostics:** each semantic error comes with a title, what happened, why, a possible fix and an example
 - **Error recovery:** the parser keeps going after a syntax error and reports every unexpected token
 - **Graphviz rendering** of the AST (`backend/utils/graphviz_renderer.py`)
 
@@ -87,14 +88,20 @@ docs/               PRD, design, TRD, implementation plan, learning log
 
 ## Roadmap
 
+- `if`, `while` and `for` (the lexer knows them; the grammar does not yet)
+- Plain-language explanations for syntax errors, not only semantic ones
 - Web UI: editor, token stream, AST view, symbol table, diagnostics panel
 - Parse-tree visualisation
 - Intermediate representation and three-address code
 
 ## Documentation
 
-[PRD](docs/PRD.md) · [Design](docs/Design.md) · [Technical requirements](docs/TRD.md) · [Implementation plan](docs/ImplementationPlan.md) · [Development guide](DEVELOPMENT_GUIDE.md)
+**[How it works inside](docs/INTERNALS.md)** · [PRD](docs/PRD.md) · [Design](docs/Design.md) · [Technical requirements](docs/TRD.md) · [Implementation plan](docs/ImplementationPlan.md) · [Development guide](DEVELOPMENT_GUIDE.md)
 
 ## Author
 
 [Abhyudaya Aware](https://github.com/dragyo7) · Computer Engineering, SVPCET Nagpur
+
+## License
+
+[MIT](LICENSE)
